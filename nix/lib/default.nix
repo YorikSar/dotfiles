@@ -44,7 +44,7 @@ in
             {
               home = {
                 username = name;
-                homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${name}" else "/home/${name}";
+                homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${name}" else "/home/${name}";
                 stateVersion = "25.11";
               };
               # Fails to build again, see https://github.com/NixOS/nix/issues/8485

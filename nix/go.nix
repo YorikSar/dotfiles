@@ -24,7 +24,7 @@
     # gopls includes modernize binary that conflicts with gotools
     (lib.hiPrio gopls)
     (
-      if !stdenv.isDarwin then
+      if !stdenv.hostPlatform.isDarwin then
         golangci-lint
       else
         inputs.nixpkgs.legacyPackages.aarch64-darwin.golangci-lint
